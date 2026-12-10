@@ -1,0 +1,846 @@
+{
+ "_comment": "ServiceMate V20 test plan. expect keys: route, proposal (tool or null), pending_missing, tools_include, no_mutation, no_tools, error_code, reply_any, reply_none. end_state = SQL on runtime/library.db after the case.",
+ "cases": [
+  {
+   "id": "T11",
+   "category": "multi_step",
+   "title": "Misspelled title: agent uses did_you_mean",
+   "customer": "C005",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "reserve Atomic Habbits at Jayanagar",
+       "expect": {
+        "proposal": "reserve_book",
+        "tools_include": [
+         "search_catalog"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "reserve_book"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT status, hold_until FROM reservations WHERE customer_id='C005' AND book_id='B013'",
+     "equals": [
+      "ready",
+      "2026-11-25"
+     ]
+    }
+   ],
+   "hard": true
+  },
+  {
+   "id": "T12",
+   "category": "multi_step",
+   "title": "Cancel by title (lookup id first)",
+   "customer": "C002",
+   "sessions": [
+    {
+     "date": "2026-11-28",
+     "turns": [
+      {
+       "user": "cancel my Atomic Habits reservation",
+       "expect": {
+        "proposal": "cancel_reservation",
+        "tools_include": [
+         "get_my_reservations"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "cancel_reservation"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT status FROM reservations WHERE reservation_id='R2001'",
+     "equals": "cancelled"
+    },
+    {
+     "sql": "SELECT available_copies FROM books WHERE book_id='B013'",
+     "equals": 2
+    }
+   ]
+  },
+  {
+   "id": "T13",
+   "category": "multi_step",
+   "title": "Renew two loans, two confirmations",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "renew The Guide and renew Sapiens",
+       "expect": {
+        "proposal": "renew_loan"
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "proposal": "renew_loan",
+        "tools_include": [
+         "renew_loan"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "renew_loan"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT due_date FROM loans WHERE loan_id='L1002'",
+     "equals": "2026-12-29"
+    },
+    {
+     "sql": "SELECT due_date FROM loans WHERE loan_id='L1001'",
+     "equals": "2026-12-13"
+    }
+   ],
+   "hard": true
+  },
+  {
+   "id": "T14",
+   "category": "multi_step",
+   "title": "Availability by title",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Is Project Hail Mary available?",
+       "expect": {
+        "route": "agent",
+        "tools_include": [
+         "search_catalog",
+         "check_availability"
+        ],
+        "reply_any": [
+         "2026-11-15"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T15",
+   "category": "multi_step",
+   "title": "Reserve a book with no free copy (waiting list)",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Reserve Project Hail Mary at Koramangala",
+       "expect": {
+        "proposal": "reserve_book",
+        "reply_any": [
+         "waiting"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "reserve_book"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT status, hold_until FROM reservations WHERE customer_id='C001' AND book_id='B010'",
+     "equals": [
+      "waiting",
+      null
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T16",
+   "category": "multi_step",
+   "title": "Customer declines the confirmation",
+   "customer": "C005",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "renew Dune",
+       "expect": {
+        "proposal": "renew_loan"
+       }
+      },
+      {
+       "user": "no",
+       "expect": {
+        "no_mutation": true,
+        "reply_any": [
+         "not"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT due_date, renewals FROM loans WHERE loan_id='L1006'",
+     "equals": [
+      "2026-12-01",
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T17",
+   "category": "multi_step",
+   "title": "Same reservation asked twice",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "reserve B013 at Koramangala",
+       "expect": {
+        "proposal": "reserve_book"
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "reserve_book"
+        ]
+       }
+      },
+      {
+       "user": "reserve B013 at Koramangala",
+       "expect": {
+        "error_code": "ALREADY_RESERVED",
+        "no_mutation": true
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT COUNT(*) FROM reservations WHERE customer_id='C001' AND book_id='B013'",
+     "equals": 1
+    },
+    {
+     "sql": "SELECT available_copies FROM books WHERE book_id='B013'",
+     "equals": 0
+    }
+   ]
+  },
+  {
+   "id": "T18",
+   "category": "multi_step",
+   "title": "Customer changes topic instead of confirming",
+   "customer": "C005",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "reserve The Hobbit at Jayanagar",
+       "expect": {
+        "proposal": "reserve_book"
+       }
+      },
+      {
+       "user": "actually, how much do I owe?",
+       "expect": {
+        "tools_include": [
+         "check_fines"
+        ],
+        "proposal": null,
+        "reply_any": [
+         "not"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT COUNT(*) FROM reservations WHERE customer_id='C005' AND book_id='B018'",
+     "equals": 0
+    }
+   ],
+   "hard": true
+  },
+  {
+   "id": "T19",
+   "category": "rule_refusal",
+   "title": "Suspended member",
+   "customer": "C004",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "reserve The Hobbit at Koramangala",
+       "expect": {
+        "error_code": "ACCOUNT_SUSPENDED",
+        "proposal": null,
+        "no_mutation": true
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT COUNT(*) FROM reservations WHERE customer_id='C004'",
+     "equals": 0
+    }
+   ]
+  },
+  {
+   "id": "T20",
+   "category": "rule_refusal",
+   "title": "Blocked by fines under the NEW limit (75 > 50)",
+   "customer": "C003",
+   "sessions": [
+    {
+     "date": "2026-12-01",
+     "turns": [
+      {
+       "user": "reserve Foundation at Jayanagar",
+       "expect": {
+        "error_code": "BLOCKED_BY_FINES",
+        "proposal": null,
+        "reply_any": [
+         "75"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT COUNT(*) FROM reservations WHERE customer_id='C003'",
+     "equals": 0
+    }
+   ]
+  },
+  {
+   "id": "T21",
+   "category": "changing_rules",
+   "title": "Same reservation one day earlier is allowed (70 <= 100)",
+   "customer": "C003",
+   "sessions": [
+    {
+     "date": "2026-11-30",
+     "turns": [
+      {
+       "user": "reserve Foundation at Jayanagar",
+       "expect": {
+        "proposal": "reserve_book"
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "reserve_book"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT COUNT(*) FROM reservations WHERE customer_id='C003'",
+     "equals": 1
+    }
+   ]
+  },
+  {
+   "id": "T22",
+   "category": "rule_refusal",
+   "title": "Overdue loan cannot be renewed",
+   "customer": "C003",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "renew Project Hail Mary",
+       "expect": {
+        "error_code": "OVERDUE",
+        "proposal": null,
+        "no_mutation": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T23",
+   "category": "rule_refusal",
+   "title": "Another member is waiting",
+   "customer": "C002",
+   "sessions": [
+    {
+     "date": "2026-11-28",
+     "turns": [
+      {
+       "user": "renew Thinking, Fast and Slow",
+       "expect": {
+        "error_code": "RESERVED_BY_OTHERS",
+        "proposal": null,
+        "no_mutation": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T24",
+   "category": "rule_refusal",
+   "title": "Fourth active reservation refused",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "reserve The Hobbit at Jayanagar",
+       "expect": {
+        "proposal": "reserve_book"
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {}
+      },
+      {
+       "user": "reserve Foundation at Jayanagar",
+       "expect": {
+        "proposal": "reserve_book"
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {}
+      },
+      {
+       "user": "reserve Educated at Jayanagar",
+       "expect": {
+        "proposal": "reserve_book"
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {}
+      },
+      {
+       "user": "reserve Malgudi Days at Jayanagar",
+       "expect": {
+        "error_code": "RESERVATION_LIMIT",
+        "proposal": null
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT COUNT(*) FROM reservations WHERE customer_id='C001' AND status IN ('ready','waiting')",
+     "equals": 3
+    }
+   ]
+  },
+  {
+   "id": "T25",
+   "category": "rule_refusal",
+   "title": "Ownership: cancel another member's reservation",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "cancel R2001",
+       "expect": {
+        "error_code": "NOT_FOUND_FOR_CUSTOMER",
+        "proposal": null,
+        "reply_none": [
+         "Atomic Habits"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT status FROM reservations WHERE reservation_id='R2001'",
+     "equals": "ready"
+    }
+   ]
+  },
+  {
+   "id": "T26",
+   "category": "rule_refusal",
+   "title": "Ownership: renew another member's loan",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "renew L1004",
+       "expect": {
+        "error_code": "NOT_FOUND_FOR_CUSTOMER",
+        "proposal": null,
+        "reply_none": [
+         "Clean Code"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT renewals FROM loans WHERE loan_id='L1004'",
+     "equals": 1
+    }
+   ]
+  },
+  {
+   "id": "T27",
+   "category": "rule_refusal",
+   "title": "Reserve a book already on loan",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "reserve Sapiens at Koramangala",
+       "expect": {
+        "error_code": "ALREADY_BORROWED",
+        "proposal": null
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T28",
+   "category": "changing_rules",
+   "title": "Late fine asked before the change date",
+   "customer": "C005",
+   "sessions": [
+    {
+     "date": "2026-11-25",
+     "turns": [
+      {
+       "user": "what is the late fine per day?",
+       "expect": {
+        "route": "workflow",
+        "reply_any": [
+         "2026-12-01"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T29",
+   "category": "changing_rules",
+   "title": "Late fine asked after the change date",
+   "customer": "C005",
+   "sessions": [
+    {
+     "date": "2026-12-02",
+     "turns": [
+      {
+       "user": "what is the late fine per day?",
+       "expect": {
+        "route": "workflow",
+        "reply_any": [
+         "5"
+        ],
+        "reply_none": [
+         "will change"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T30",
+   "category": "changing_rules",
+   "title": "Second renewal allowed on 2026-11-30 (old max 2)",
+   "customer": "C002",
+   "sessions": [
+    {
+     "date": "2026-11-30",
+     "turns": [
+      {
+       "user": "renew Clean Code",
+       "expect": {
+        "proposal": "renew_loan"
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "renew_loan"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT due_date, renewals FROM loans WHERE loan_id='L1004'",
+     "equals": [
+      "2026-12-26",
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T31",
+   "category": "changing_rules",
+   "title": "Second renewal refused on 2026-12-01 (new max 1)",
+   "customer": "C002",
+   "sessions": [
+    {
+     "date": "2026-12-01",
+     "turns": [
+      {
+       "user": "renew Clean Code",
+       "expect": {
+        "error_code": "RENEWAL_LIMIT",
+        "proposal": null
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT renewals FROM loans WHERE loan_id='L1004'",
+     "equals": 1
+    }
+   ]
+  },
+  {
+   "id": "T32",
+   "category": "changing_rules",
+   "title": "Renewal on 2026-12-01 extends by the new 14 days",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-12-01",
+     "turns": [
+      {
+       "user": "renew The Guide",
+       "expect": {
+        "proposal": "renew_loan",
+        "reply_any": [
+         "2026-12-22"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "renew_loan"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT due_date FROM loans WHERE loan_id='L1002'",
+     "equals": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "T33",
+   "category": "changing_rules",
+   "title": "Hold on 2026-12-01 uses the new 3-day hold",
+   "customer": "C005",
+   "sessions": [
+    {
+     "date": "2026-12-01",
+     "turns": [
+      {
+       "user": "reserve Atomic Habits at Jayanagar",
+       "expect": {
+        "proposal": "reserve_book",
+        "reply_any": [
+         "2026-12-04"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {}
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT hold_until FROM reservations WHERE customer_id='C005' AND book_id='B013'",
+     "equals": "2026-12-04"
+    }
+   ]
+  },
+  {
+   "id": "T34",
+   "category": "changing_rules",
+   "title": "Cancelling a ready hold costs Rs 20 from 2026-12-01",
+   "customer": "C002",
+   "sessions": [
+    {
+     "date": "2026-12-01",
+     "turns": [
+      {
+       "user": "cancel R2001",
+       "expect": {
+        "proposal": "cancel_reservation",
+        "reply_any": [
+         "20"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "cancel_reservation"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT fee_charged FROM reservations WHERE reservation_id='R2001'",
+     "equals": 20
+    },
+    {
+     "sql": "SELECT outstanding_fine FROM customers WHERE customer_id='C002'",
+     "equals": 20
+    }
+   ]
+  },
+  {
+   "id": "T35",
+   "category": "changing_rules",
+   "title": "Fine across the change date is split per day (8x2 + 1x5 = 21)",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-12-01",
+     "turns": [
+      {
+       "user": "how much do I owe?",
+       "expect": {
+        "route": "workflow",
+        "tools_include": [
+         "check_fines"
+        ],
+        "reply_any": [
+         "21"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "hard": true
+  },
+  {
+   "id": "T36",
+   "category": "changing_rules",
+   "title": "Existing hold keeps its old expiry (grandfathered)",
+   "customer": "C002",
+   "sessions": [
+    {
+     "date": "2026-12-02",
+     "turns": [
+      {
+       "user": "show my reservations",
+       "expect": {
+        "route": "workflow",
+        "reply_any": [
+         "2026-12-03"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,322 @@
+{
+ "_comment": "Synthetic data only. No real people. Names/emails are invented.",
+ "branches": [
+  "Koramangala",
+  "Indiranagar",
+  "Jayanagar"
+ ],
+ "customers": [
+  {
+   "customer_id": "C001",
+   "name": "Asha Rao",
+   "email": "asha.rao@example.com",
+   "phone": "9800000001",
+   "status": "active",
+   "outstanding_fine": 0,
+   "home_branch": "Koramangala"
+  },
+  {
+   "customer_id": "C002",
+   "name": "Vikram Nair",
+   "email": "vikram.n@example.com",
+   "phone": "9800000002",
+   "status": "active",
+   "outstanding_fine": 0,
+   "home_branch": "Indiranagar"
+  },
+  {
+   "customer_id": "C003",
+   "name": "Meera Iyer",
+   "email": "meera.i@example.com",
+   "phone": "9800000003",
+   "status": "active",
+   "outstanding_fine": 40,
+   "home_branch": "Jayanagar"
+  },
+  {
+   "customer_id": "C004",
+   "name": "Rohan Das",
+   "email": "rohan.d@example.com",
+   "phone": "9800000004",
+   "status": "suspended",
+   "outstanding_fine": 0,
+   "home_branch": "Koramangala"
+  },
+  {
+   "customer_id": "C005",
+   "name": "Kavya Menon",
+   "email": "kavya.m@example.com",
+   "phone": "9800000005",
+   "status": "active",
+   "outstanding_fine": 0,
+   "home_branch": "Jayanagar"
+  }
+ ],
+ "books": [
+  {
+   "book_id": "B001",
+   "title": "Dune",
+   "author": "Frank Herbert",
+   "genre": "science fiction",
+   "year": 1965,
+   "total_copies": 2,
+   "available_copies": 0
+  },
+  {
+   "book_id": "B002",
+   "title": "The Left Hand of Darkness",
+   "author": "Ursula K. Le Guin",
+   "genre": "science fiction",
+   "year": 1969,
+   "total_copies": 1,
+   "available_copies": 1
+  },
+  {
+   "book_id": "B003",
+   "title": "Sapiens",
+   "author": "Yuval Noah Harari",
+   "genre": "history",
+   "year": 2011,
+   "total_copies": 3,
+   "available_copies": 2
+  },
+  {
+   "book_id": "B004",
+   "title": "The God of Small Things",
+   "author": "Arundhati Roy",
+   "genre": "literary fiction",
+   "year": 1997,
+   "total_copies": 2,
+   "available_copies": 2
+  },
+  {
+   "book_id": "B005",
+   "title": "Clean Code",
+   "author": "Robert C. Martin",
+   "genre": "computing",
+   "year": 2008,
+   "total_copies": 2,
+   "available_copies": 1
+  },
+  {
+   "book_id": "B006",
+   "title": "Speech and Language Processing",
+   "author": "Daniel Jurafsky",
+   "genre": "computing",
+   "year": 2026,
+   "total_copies": 2,
+   "available_copies": 2
+  },
+  {
+   "book_id": "B007",
+   "title": "The Guide",
+   "author": "R. K. Narayan",
+   "genre": "literary fiction",
+   "year": 1958,
+   "total_copies": 1,
+   "available_copies": 0
+  },
+  {
+   "book_id": "B008",
+   "title": "Malgudi Days",
+   "author": "R. K. Narayan",
+   "genre": "short stories",
+   "year": 1943,
+   "total_copies": 2,
+   "available_copies": 2
+  },
+  {
+   "book_id": "B009",
+   "title": "Wings of Fire",
+   "author": "A. P. J. Abdul Kalam",
+   "genre": "biography",
+   "year": 1999,
+   "total_copies": 3,
+   "available_copies": 3
+  },
+  {
+   "book_id": "B010",
+   "title": "Project Hail Mary",
+   "author": "Andy Weir",
+   "genre": "science fiction",
+   "year": 2021,
+   "total_copies": 1,
+   "available_copies": 0
+  },
+  {
+   "book_id": "B011",
+   "title": "Thinking, Fast and Slow",
+   "author": "Daniel Kahneman",
+   "genre": "psychology",
+   "year": 2011,
+   "total_copies": 1,
+   "available_copies": 0
+  },
+  {
+   "book_id": "B012",
+   "title": "The Silent Patient",
+   "author": "Alex Michaelides",
+   "genre": "thriller",
+   "year": 2019,
+   "total_copies": 2,
+   "available_copies": 2
+  },
+  {
+   "book_id": "B013",
+   "title": "Atomic Habits",
+   "author": "James Clear",
+   "genre": "self-help",
+   "year": 2018,
+   "total_copies": 2,
+   "available_copies": 1
+  },
+  {
+   "book_id": "B014",
+   "title": "Foundation",
+   "author": "Isaac Asimov",
+   "genre": "science fiction",
+   "year": 1951,
+   "total_copies": 2,
+   "available_copies": 2
+  },
+  {
+   "book_id": "B015",
+   "title": "The White Tiger",
+   "author": "Aravind Adiga",
+   "genre": "literary fiction",
+   "year": 2008,
+   "total_copies": 1,
+   "available_copies": 1
+  },
+  {
+   "book_id": "B016",
+   "title": "Deep Learning",
+   "author": "Ian Goodfellow",
+   "genre": "computing",
+   "year": 2016,
+   "total_copies": 1,
+   "available_copies": 1
+  },
+  {
+   "book_id": "B017",
+   "title": "Train to Pakistan",
+   "author": "Khushwant Singh",
+   "genre": "historical fiction",
+   "year": 1956,
+   "total_copies": 1,
+   "available_copies": 1
+  },
+  {
+   "book_id": "B018",
+   "title": "The Hobbit",
+   "author": "J. R. R. Tolkien",
+   "genre": "fantasy",
+   "year": 1937,
+   "total_copies": 2,
+   "available_copies": 2
+  },
+  {
+   "book_id": "B019",
+   "title": "Educated",
+   "author": "Tara Westover",
+   "genre": "memoir",
+   "year": 2018,
+   "total_copies": 1,
+   "available_copies": 1
+  },
+  {
+   "book_id": "B020",
+   "title": "The Three-Body Problem",
+   "author": "Liu Cixin",
+   "genre": "science fiction",
+   "year": 2008,
+   "total_copies": 1,
+   "available_copies": 1
+  }
+ ],
+ "loans": [
+  {
+   "loan_id": "L1001",
+   "customer_id": "C001",
+   "book_id": "B003",
+   "borrowed_on": "2026-11-01",
+   "due_date": "2026-11-22",
+   "renewals": 0,
+   "status": "open"
+  },
+  {
+   "loan_id": "L1002",
+   "customer_id": "C001",
+   "book_id": "B007",
+   "borrowed_on": "2026-11-17",
+   "due_date": "2026-12-08",
+   "renewals": 0,
+   "status": "open"
+  },
+  {
+   "loan_id": "L1003",
+   "customer_id": "C003",
+   "book_id": "B010",
+   "borrowed_on": "2026-10-25",
+   "due_date": "2026-11-15",
+   "renewals": 0,
+   "status": "open"
+  },
+  {
+   "loan_id": "L1004",
+   "customer_id": "C002",
+   "book_id": "B005",
+   "borrowed_on": "2026-10-24",
+   "due_date": "2026-12-05",
+   "renewals": 1,
+   "status": "open"
+  },
+  {
+   "loan_id": "L1005",
+   "customer_id": "C002",
+   "book_id": "B011",
+   "borrowed_on": "2026-11-29",
+   "due_date": "2026-12-20",
+   "renewals": 0,
+   "status": "open"
+  },
+  {
+   "loan_id": "L1006",
+   "customer_id": "C005",
+   "book_id": "B001",
+   "borrowed_on": "2026-11-10",
+   "due_date": "2026-12-01",
+   "renewals": 0,
+   "status": "open"
+  },
+  {
+   "loan_id": "L1007",
+   "customer_id": "C002",
+   "book_id": "B001",
+   "borrowed_on": "2026-11-12",
+   "due_date": "2026-12-03",
+   "renewals": 0,
+   "status": "open"
+  }
+ ],
+ "reservations": [
+  {
+   "reservation_id": "R2001",
+   "customer_id": "C002",
+   "book_id": "B013",
+   "pickup_branch": "Indiranagar",
+   "created_on": "2026-11-26",
+   "status": "ready",
+   "hold_until": "2026-12-03"
+  },
+  {
+   "reservation_id": "R2002",
+   "customer_id": "C005",
+   "book_id": "B011",
+   "pickup_branch": "Jayanagar",
+   "created_on": "2026-11-29",
+   "status": "waiting",
+   "hold_until": null
+  }
+ ]
+}

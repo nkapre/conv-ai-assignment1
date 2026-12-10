@@ -1,0 +1,13 @@
+.env
+runtime/
+__pycache__/
+*.pyc
+.DS_Store
+# logs/ and results/ ARE committed: the report numbers come from them
+dist/
+
+# lab notebook run files
+run_all.out
+run_all.exit
+run_all.pid
+.ipynb_checkpoints/

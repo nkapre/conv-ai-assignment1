@@ -1,0 +1,33 @@
+{
+  "_comment": "Versioned library rules (V20 special challenge: changing rules). Each version applies from effective_from (inclusive) until the next version. Values are synthetic.",
+  "rules": [
+    {"name": "late_fine_per_day", "unit": "INR/day", "label": "Late fine per overdue day",
+     "versions": [{"effective_from": "2000-01-01", "value": 2},
+                  {"effective_from": "2026-12-01", "value": 5, "note": "Fine revised by the library committee"}]},
+    {"name": "max_renewals", "unit": "renewals/loan", "label": "Maximum renewals per loan",
+     "versions": [{"effective_from": "2000-01-01", "value": 2},
+                  {"effective_from": "2026-12-01", "value": 1}]},
+    {"name": "loan_period_days", "unit": "days", "label": "Loan period (also the renewal extension)",
+     "versions": [{"effective_from": "2000-01-01", "value": 21},
+                  {"effective_from": "2026-12-01", "value": 14}]},
+    {"name": "reservation_hold_days", "unit": "days", "label": "Days a ready reservation is held for pickup",
+     "versions": [{"effective_from": "2000-01-01", "value": 5},
+                  {"effective_from": "2026-12-01", "value": 3}]},
+    {"name": "ready_cancel_fee", "unit": "INR", "label": "Fee for cancelling a reservation that is already ready for pickup",
+     "versions": [{"effective_from": "2000-01-01", "value": 0},
+                  {"effective_from": "2026-12-01", "value": 20}]},
+    {"name": "fine_block_limit", "unit": "INR", "label": "Outstanding fines above which borrowing, reserving and renewing are blocked",
+     "versions": [{"effective_from": "2000-01-01", "value": 100},
+                  {"effective_from": "2026-12-01", "value": 50}]},
+    {"name": "max_active_reservations", "unit": "reservations", "label": "Maximum active reservations per member",
+     "versions": [{"effective_from": "2000-01-01", "value": 3}]}
+  ],
+  "topics": {
+    "late_fine": ["late_fine_per_day"],
+    "renewals": ["max_renewals", "loan_period_days"],
+    "reservation_hold": ["reservation_hold_days", "max_active_reservations"],
+    "cancellation_fee": ["ready_cancel_fee"],
+    "borrowing_block": ["fine_block_limit"],
+    "loan_period": ["loan_period_days"]
+  }
+}

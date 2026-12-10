@@ -1,0 +1,13 @@
+JSON extraction, schema checks and rule-based parser
+
+- validation.extract_json(): pulls the JSON object out of code fences
+  or text around it, with string-aware brace matching.
+- validation.check(): format checks (types, known intents and slots)
+  and library rule checks (B###/R####/L#### ids, branch names, policy
+  topics, at most 4 requests, no customer_id from the model, memory keys
+  on a whitelist, no phone numbers or emails stored). Returns hard errors
+  separately from safe auto-fixes, and recomputes "missing" in code
+  instead of trusting the model.
+- nlu_rules.py: keyword/regex parser covering every intent, multi-request
+  turns, yes/no answers, out-of-scope asks and remember/forget/recall.
+  Used as the last fallback and as the mock model's logic.

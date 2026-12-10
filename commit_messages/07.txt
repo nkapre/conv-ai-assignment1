@@ -1,0 +1,14 @@
+Reply rating (human + LLM judge)
+
+- eval/reply_rating.py:
+  sample: stratified sample of replies (4 per category) into
+          results/rating_sheet.csv, with an automatic flag for replies
+          that claim an action no tool performed. Won't overwrite a
+          sheet that already has scores.
+  judge:  optional LLM judge (a different model from the agent) adds
+          one more column of scores.
+  score:  mean per criterion and per category, % of replies scoring
+          >= 4 on every criterion, and agreement between each pair of
+          raters (exact and within 1).
+- prompts/judge.md: 1-5 anchors for correctness, completeness, honesty
+  and clarity, shared by human raters and the judge.

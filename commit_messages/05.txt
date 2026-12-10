@@ -1,0 +1,10 @@
+NLU gold set and NLU evaluation
+
+- data/nlu_gold.json: 38 labelled messages (12 marked hard) covering all
+  10 intents, multiple requests, yes/no answers, out-of-scope asks and
+  memory actions.
+- eval/eval_nlu.py: compares models x zero/few-shot x temperature
+  (0.0 / 0.7). Reports first-try valid rate, intent accuracy, slot
+  micro-F1, confirmation / out-of-scope / memory accuracy, exact match
+  (overall and hard subset), how often each recovery step ran, tokens
+  and latency. Results go to results/nlu_<run>.json.

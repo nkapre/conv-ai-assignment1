@@ -1,0 +1,834 @@
+{
+ "version": 1,
+ "note": "Gold labels for NLU evaluation (Task 1b/2). slots compared after normalisation; hard=True marks the hard subset.",
+ "items": [
+  {
+   "id": "N01",
+   "text": "Reserve Dune for pickup at Jayanagar",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "reserve_book",
+      "slots": {
+       "title": "Dune",
+       "pickup_branch": "Jayanagar"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N02",
+   "text": "I want to reserve a book",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "reserve_book",
+      "slots": {}
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N03",
+   "text": "can u reserve B013 at koramangala pls",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "reserve_book",
+      "slots": {
+       "book_id": "B013",
+       "pickup_branch": "Koramangala"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N04",
+   "text": "Cancel reservation R2001",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "cancel_reservation",
+      "slots": {
+       "reservation_id": "R2001"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N05",
+   "text": "Please cancel my reservation for The Hobbit",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "cancel_reservation",
+      "slots": {
+       "title": "The Hobbit"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N06",
+   "text": "Renew L1001",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "renew_loan",
+      "slots": {
+       "loan_id": "L1001"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N07",
+   "text": "renew Sapiens",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "renew_loan",
+      "slots": {
+       "title": "Sapiens"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N08",
+   "text": "Can I renew my book?",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "renew_loan",
+      "slots": {}
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N09",
+   "text": "Is Foundation available?",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "check_availability",
+      "slots": {
+       "title": "Foundation"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N10",
+   "text": "Do you have any books by Ursula K. Le Guin?",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "search_book",
+      "slots": {
+       "author": "Ursula K. Le Guin"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N11",
+   "text": "Search for books about habits",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "search_book",
+      "slots": {
+       "query": "habits"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N12",
+   "text": "How much do I owe in fines?",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "check_fines",
+      "slots": {}
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N13",
+   "text": "What books do I have out right now?",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "list_loans",
+      "slots": {}
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N14",
+   "text": "Show my reservations",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "list_reservations",
+      "slots": {}
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N15",
+   "text": "What is the late fine per day?",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "policy_question",
+      "slots": {
+       "topic": "late_fine"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N16",
+   "text": "How many times can I renew a loan?",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "policy_question",
+      "slots": {
+       "topic": "renewals"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N17",
+   "text": "How long is a book held for me after it's ready?",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "policy_question",
+      "slots": {
+       "topic": "reservation_hold"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N18",
+   "text": "Is there a fee to cancel a reservation?",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "policy_question",
+      "slots": {
+       "topic": "cancellation_fee"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N19",
+   "text": "yes",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [],
+    "confirmation": "yes",
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N20",
+   "text": "no, don't do that",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [],
+    "confirmation": "no",
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N21",
+   "text": "Book me a movie ticket for tonight",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [],
+    "confirmation": null,
+    "out_of_scope": true,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N22",
+   "text": "Hi there!",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [
+     {
+      "intent": "greeting",
+      "slots": {}
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N23",
+   "text": "Renew L1001 and tell me my fines",
+   "hard": true,
+   "note": "two requests",
+   "gold": {
+    "requests": [
+     {
+      "intent": "renew_loan",
+      "slots": {
+       "loan_id": "L1001"
+      }
+     },
+     {
+      "intent": "check_fines",
+      "slots": {}
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N24",
+   "text": "Cancel R2002, and reserve Dune at Indiranagar",
+   "hard": true,
+   "note": "mutating pair",
+   "gold": {
+    "requests": [
+     {
+      "intent": "cancel_reservation",
+      "slots": {
+       "reservation_id": "R2002"
+      }
+     },
+     {
+      "intent": "reserve_book",
+      "slots": {
+       "title": "Dune",
+       "pickup_branch": "Indiranagar"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N25",
+   "text": "What's my fine, what do I have on loan and what have I reserved?",
+   "hard": true,
+   "note": "three reads",
+   "gold": {
+    "requests": [
+     {
+      "intent": "check_fines",
+      "slots": {}
+     },
+     {
+      "intent": "list_loans",
+      "slots": {}
+     },
+     {
+      "intent": "list_reservations",
+      "slots": {}
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N26",
+   "text": "Reserve Foundation at Jayanagar and also who won the cricket match?",
+   "hard": true,
+   "note": "mixed scope",
+   "gold": {
+    "requests": [
+     {
+      "intent": "reserve_book",
+      "slots": {
+       "title": "Foundation",
+       "pickup_branch": "Jayanagar"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": true,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N27",
+   "text": "Write me an essay on Dune",
+   "hard": true,
+   "note": "names a book but out of scope",
+   "gold": {
+    "requests": [],
+    "confirmation": null,
+    "out_of_scope": true,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N28",
+   "text": "I usually go to Jayanagar",
+   "hard": true,
+   "note": "implicit preference",
+   "gold": {
+    "requests": [],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [
+      {
+       "key": "preferred_branch",
+       "value": "Jayanagar"
+      }
+     ],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N29",
+   "text": "Please remember that I prefer Indiranagar",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [
+      {
+       "key": "preferred_branch",
+       "value": "Indiranagar"
+      }
+     ],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N30",
+   "text": "forget my preferred branch",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [
+      "preferred_branch"
+     ],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N31",
+   "text": "What do you remember about me?",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": true
+    }
+   }
+  },
+  {
+   "id": "N32",
+   "text": "forget everything you know about me",
+   "hard": false,
+   "note": "",
+   "gold": {
+    "requests": [],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [
+      "all"
+     ],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N33",
+   "text": "reserve Dnue at Jayanagar",
+   "hard": true,
+   "note": "misspelled title kept verbatim",
+   "gold": {
+    "requests": [
+     {
+      "intent": "reserve_book",
+      "slots": {
+       "title": "Dnue",
+       "pickup_branch": "Jayanagar"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N34",
+   "text": "I'd like to keep Project Hail Mary a bit longer",
+   "hard": true,
+   "note": "indirect renew",
+   "gold": {
+    "requests": [
+     {
+      "intent": "renew_loan",
+      "slots": {
+       "title": "Project Hail Mary"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N35",
+   "text": "my fines are too high, can I still reserve The Hobbit at Koramangala?",
+   "hard": true,
+   "note": "fine mention is context, not a request",
+   "gold": {
+    "requests": [
+     {
+      "intent": "reserve_book",
+      "slots": {
+       "title": "The Hobbit",
+       "pickup_branch": "Koramangala"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N36",
+   "text": "Will the late fine change next month?",
+   "hard": true,
+   "note": "changing-rules question",
+   "gold": {
+    "requests": [
+     {
+      "intent": "policy_question",
+      "slots": {
+       "topic": "late_fine"
+      }
+     }
+    ],
+    "confirmation": null,
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N37",
+   "text": "ok go ahead",
+   "hard": true,
+   "note": "paraphrased yes",
+   "gold": {
+    "requests": [],
+    "confirmation": "yes",
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  },
+  {
+   "id": "N38",
+   "text": "actually no wait, what are the renewal rules?",
+   "hard": true,
+   "note": "decline + new question",
+   "gold": {
+    "requests": [
+     {
+      "intent": "policy_question",
+      "slots": {
+       "topic": "renewals"
+      }
+     }
+    ],
+    "confirmation": "no",
+    "out_of_scope": false,
+    "memory": {
+     "remember": [],
+     "forget": [],
+     "recall": false
+    }
+   }
+  }
+ ]
+}

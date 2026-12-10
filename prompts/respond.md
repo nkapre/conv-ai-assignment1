@@ -1,0 +1,1 @@
+Write the reply to the member using ONLY the tool result below and the rules block. Mention every number exactly as it appears in the tool result. If a rule changed recently or will change soon, say so in one clause. At most 3 sentences.

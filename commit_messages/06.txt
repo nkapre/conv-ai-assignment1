@@ -1,0 +1,12 @@
+Lifecycle trace and cost model
+
+- eval/lifecycle_trace.py: step-by-step trace of the agent
+  (understand -> plan -> act -> observe -> respond) with tokens and
+  latency per step, for 3 scenarios: typo recovery during a reservation,
+  a fines lookup, and a refusal caused by a changed rule. Model text is
+  printed only to the console, never to the log (P4).
+- eval/cost_model.py: reads token usage from a logged run, splits it by
+  purpose, and projects USD per turn and INR per month at 1k/10k/100k
+  conversations for each model, including split designs (small model
+  for NLU, bigger model for the agent). --compare measures tokens saved,
+  e.g. cache and fast path on vs off.

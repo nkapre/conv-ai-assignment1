@@ -1,0 +1,12 @@
+Reply rendering and respond prompt
+
+- render.py: builds reply text in code from tool results (search,
+  availability, loans, reservations, fines with rate breakdown and
+  blocks, policy, reserve/cancel/renew including duplicates).
+  Used by the baseline agent, the mock model, and as the safety net when
+  an LLM reply fails the grounding check: this text only states what the
+  tools returned.
+- summarize_task(): one reply covering several requests, worded per
+  outcome (ok, declined, skipped, failed).
+- prompts/respond.md: reply prompt that keeps numbers exact and points
+  out recent rule changes.

@@ -1,0 +1,18 @@
+Settings and LLM clients (providers + offline mock)
+
+- config.py: one Settings dataclass holds every option the report
+  discusses (models, prompt mode, temperatures, retries, memory, budget,
+  cache). It can be overridden through SERVICEMATE_* env vars and saved
+  as a snapshot, so any run can be repeated exactly. Also adds a small
+  .env loader and the price table (USD per 1M tokens, plus INR rate).
+- llm/base.py: TrackedLLM wrapper used for every model call. It logs
+  tokens, latency and cost, and keeps an exact-match cache that only
+  stores temperature-0 calls. Privacy: the log keeps only a hash and the
+  length of the model's text (P4), and purge() removes forgotten values
+  from the cache (P5).
+- llm/providers.py: standard-library HTTP clients for Groq, OpenAI, any
+  OpenAI-compatible server (vLLM on BITS VDI), Ollama and Anthropic,
+  with retry and backoff on 429 and 5xx errors.
+- llm/mock.py: deterministic offline model, so the app and tests run
+  with no API key. An optional fault rate corrupts some outputs on
+  purpose to test the recovery path.

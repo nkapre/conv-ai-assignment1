@@ -1,0 +1,22 @@
+Covers report tasks 1(d), 2(a-d), 5(a-c) and 7(a). Builds on Dev A's merged base.
+
+What this adds
+- LLM layer: one wrapper for Groq / OpenAI / Ollama / vLLM (BITS VDI) /
+  Anthropic plus an offline mock. Every call is logged with tokens,
+  latency and cost; cache only for deterministic calls; privacy rules
+  P4/P5 enforced.
+- Understanding (NLU): zero-shot and few-shot prompts, schema and library
+  rule validation, 3-step recovery (extract -> ask again with errors ->
+  rule-parser fallback).
+- Replies: text built in code from tool results, used as the safety net
+  when a model reply is not backed by the tools.
+- Evaluation: 38-item NLU gold set and comparison script, agent lifecycle
+  trace, cost projection in INR/month, reply rating with human raters and
+  an LLM judge.
+
+How to check
+  python -m unittest tests.test_nlu
+  python -m eval.eval_nlu --models mock
+  python -m eval.lifecycle_trace
+  python -m eval.cost_model
+All run offline with the mock model; report numbers come from real models.

@@ -1,0 +1,15 @@
+NLU with zero-/few-shot prompts and recovery
+
+- nlu.understand(): turns each user message into a checked structured
+  request. Recovery has three steps: R0 extract JSON from messy output,
+  R1 ask the model again with the exact validation errors, R2 fall back
+  to the rule parser (marked, so the manager asks before acting).
+- prompts/nlu_zero_shot.md: schema and rules only.
+- prompts/nlu_few_shot.md: same rules plus worked examples, including
+  hard cases (multiple requests, out-of-scope mixed in, memory actions,
+  filling in a detail the bot asked for).
+- Previous assistant message and requests still waiting for details are
+  passed in, so follow-up answers fill the right request.
+- tests/test_nlu.py: unit tests for JSON extraction, intent and slot
+  checks, recomputing "missing", rule fallback and splitting
+  multi-request messages.

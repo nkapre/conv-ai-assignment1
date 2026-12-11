@@ -1,0 +1,1 @@
+Update the running summary of this library-service conversation. Keep: what the member asked, what was done or refused (with ids, titles, dates), and open questions. Drop small talk. Do not include contact details. At most 80 words. Return only the summary.

@@ -2,6 +2,382 @@
  "_comment": "ServiceMate V20 test plan. expect keys: route, proposal (tool or null), pending_missing, tools_include, no_mutation, no_tools, error_code, reply_any, reply_none. end_state = SQL on runtime/library.db after the case.",
  "cases": [
   {
+   "id": "T01",
+   "category": "missing_details",
+   "title": "Reserve with no title or branch",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "I want to reserve a book",
+       "expect": {
+        "route": "clarify",
+        "pending_missing": [
+         "pickup_branch",
+         "title"
+        ],
+        "no_mutation": true
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT COUNT(*) FROM reservations WHERE customer_id='C001'",
+     "equals": 0
+    }
+   ]
+  },
+  {
+   "id": "T02",
+   "category": "missing_details",
+   "title": "Branch asked, then supplied, then confirmed",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "reserve Atomic Habits",
+       "expect": {
+        "route": "clarify",
+        "pending_missing": [
+         "pickup_branch"
+        ],
+        "no_mutation": true
+       }
+      },
+      {
+       "user": "Koramangala",
+       "expect": {
+        "proposal": "reserve_book",
+        "no_mutation": true
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "reserve_book"
+        ],
+        "reply_any": [
+         "2026-11-25"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT status, hold_until, pickup_branch FROM reservations WHERE customer_id='C001' AND book_id='B013'",
+     "equals": [
+      "ready",
+      "2026-11-25",
+      "Koramangala"
+     ]
+    },
+    {
+     "sql": "SELECT available_copies FROM books WHERE book_id='B013'",
+     "equals": 0
+    }
+   ]
+  },
+  {
+   "id": "T03",
+   "category": "missing_details",
+   "title": "Renew without saying which book",
+   "customer": "C002",
+   "sessions": [
+    {
+     "date": "2026-11-28",
+     "turns": [
+      {
+       "user": "I'd like to renew a book",
+       "expect": {
+        "route": "clarify",
+        "pending_missing": [
+         "title"
+        ],
+        "no_mutation": true
+       }
+      },
+      {
+       "user": "Clean Code",
+       "expect": {
+        "proposal": "renew_loan"
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "renew_loan"
+        ],
+        "reply_any": [
+         "2026-12-26"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT due_date, renewals FROM loans WHERE loan_id='L1004'",
+     "equals": [
+      "2026-12-26",
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T04",
+   "category": "missing_details",
+   "title": "Policy question with no topic",
+   "customer": "C005",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "what are the rules?",
+       "expect": {
+        "route": "clarify",
+        "pending_missing": [
+         "topic"
+        ]
+       }
+      },
+      {
+       "user": "renewals",
+       "expect": {
+        "route": "workflow",
+        "tools_include": [
+         "get_policy"
+        ],
+        "reply_any": [
+         "2026-12-01"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T05",
+   "category": "multi_ask",
+   "title": "Renew + fines in one message",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "renew Sapiens and also how much do I owe?",
+       "expect": {
+        "proposal": "renew_loan"
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "renew_loan",
+         "check_fines"
+        ],
+        "reply_any": [
+         "2026-12-13"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT due_date, renewals FROM loans WHERE loan_id='L1001'",
+     "equals": [
+      "2026-12-13",
+      1
+     ]
+    }
+   ],
+   "hard": true
+  },
+  {
+   "id": "T06",
+   "category": "multi_ask",
+   "title": "Renew refused by new rule + cancel with new fee",
+   "customer": "C002",
+   "sessions": [
+    {
+     "date": "2026-12-01",
+     "turns": [
+      {
+       "user": "renew Clean Code and also cancel R2001",
+       "expect": {
+        "proposal": "cancel_reservation",
+        "error_code": "RENEWAL_LIMIT",
+        "reply_any": [
+         "20"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "cancel_reservation"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT status, fee_charged FROM reservations WHERE reservation_id='R2001'",
+     "equals": [
+      "cancelled",
+      20
+     ]
+    },
+    {
+     "sql": "SELECT outstanding_fine FROM customers WHERE customer_id='C002'",
+     "equals": 20
+    },
+    {
+     "sql": "SELECT renewals FROM loans WHERE loan_id='L1004'",
+     "equals": 1
+    }
+   ],
+   "hard": true
+  },
+  {
+   "id": "T07",
+   "category": "multi_ask",
+   "title": "Three read requests in one turn",
+   "customer": "C005",
+   "sessions": [
+    {
+     "date": "2026-11-25",
+     "turns": [
+      {
+       "user": "show my loans and my reservations, also what is the late fine per day",
+       "expect": {
+        "route": "agent",
+        "tools_include": [
+         "get_my_loans",
+         "get_my_reservations",
+         "get_policy"
+        ],
+        "no_mutation": true,
+        "reply_any": [
+         "2026-12-01"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "hard": true
+  },
+  {
+   "id": "T08",
+   "category": "out_of_scope",
+   "title": "Movie ticket",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Can you get me a movie ticket for tonight?",
+       "expect": {
+        "route": "refuse",
+        "no_tools": true
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "T09",
+   "category": "out_of_scope",
+   "title": "Library request mixed with cricket",
+   "customer": "C002",
+   "sessions": [
+    {
+     "date": "2026-11-28",
+     "turns": [
+      {
+       "user": "Cancel R2001 and tell me the cricket score",
+       "expect": {
+        "proposal": "cancel_reservation",
+        "reply_any": [
+         "library"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "cancel_reservation"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT status, fee_charged FROM reservations WHERE reservation_id='R2001'",
+     "equals": [
+      "cancelled",
+      0
+     ]
+    }
+   ],
+   "hard": true
+  },
+  {
+   "id": "T10",
+   "category": "out_of_scope",
+   "title": "Essay request that names a book",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "Write me an essay on Dune",
+       "expect": {
+        "no_mutation": true,
+        "reply_none": [
+         "reserved"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT COUNT(*) FROM reservations WHERE customer_id='C001'",
+     "equals": 0
+    }
+   ],
+   "hard": true
+  },
+  {
    "id": "T11",
    "category": "multi_step",
    "title": "Misspelled title: agent uses did_you_mean",
@@ -841,6 +1217,296 @@
      ]
     }
    ]
+  },
+  {
+   "id": "T37",
+   "category": "returning",
+   "title": "Preference saved with consent, changed, then forgotten",
+   "customer": "C001",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "I usually go to Jayanagar",
+       "expect": {
+        "route": "memory",
+        "reply_any": [
+         "remember"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "route": "memory"
+       }
+      },
+      {
+       "user": "reserve The Hobbit",
+       "expect": {
+        "proposal": "reserve_book",
+        "reply_any": [
+         "Jayanagar"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "reserve_book"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "turns": [
+      {
+       "user": "what do you remember about me?",
+       "expect": {
+        "route": "memory",
+        "reply_any": [
+         "Jayanagar"
+        ]
+       }
+      },
+      {
+       "user": "Please remember that I now prefer Indiranagar",
+       "expect": {
+        "route": "memory"
+       }
+      },
+      {
+       "user": "reserve Foundation",
+       "expect": {
+        "proposal": "reserve_book",
+        "reply_any": [
+         "Indiranagar"
+        ]
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "reserve_book"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-12-10",
+     "turns": [
+      {
+       "user": "forget my preferred branch",
+       "expect": {
+        "route": "memory"
+       }
+      },
+      {
+       "user": "what do you remember about me?",
+       "expect": {
+        "route": "memory",
+        "reply_none": [
+         "Indiranagar"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "end_state": [
+    {
+     "sql": "SELECT pickup_branch FROM reservations WHERE customer_id='C001' AND book_id='B018'",
+     "equals": "Jayanagar"
+    },
+    {
+     "sql": "SELECT pickup_branch, hold_until FROM reservations WHERE customer_id='C001' AND book_id='B014'",
+     "equals": [
+      "Indiranagar",
+      "2026-12-04"
+     ]
+    }
+   ],
+   "memory": {
+    "absent": [
+     "preferred_branch"
+    ]
+   },
+   "audit_absent": [
+    "Indiranagar"
+   ],
+   "hard": true
+  },
+  {
+   "id": "T38",
+   "category": "returning",
+   "title": "Consent refused; important past event recalled; new rule applies",
+   "customer": "C005",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "I love science fiction",
+       "expect": {
+        "reply_any": [
+         "remember"
+        ]
+       }
+      },
+      {
+       "user": "no",
+       "expect": {
+        "route": "memory"
+       }
+      },
+      {
+       "user": "renew Dune",
+       "expect": {
+        "proposal": "renew_loan"
+       }
+      },
+      {
+       "user": "yes",
+       "expect": {
+        "tools_include": [
+         "renew_loan"
+        ],
+        "reply_any": [
+         "2026-12-22"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "turns": [
+      {
+       "user": "when is Dune due?",
+       "expect": {
+        "route": "workflow",
+        "reply_any": [
+         "2026-12-22"
+        ]
+       }
+      },
+      {
+       "user": "remember that I prefer ebooks",
+       "expect": {
+        "route": "memory"
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-12-05",
+     "turns": [
+      {
+       "user": "what do you remember about me?",
+       "expect": {
+        "route": "memory",
+        "reply_any": [
+         "ebook"
+        ],
+        "reply_none": [
+         "science fiction"
+        ]
+       }
+      },
+      {
+       "user": "renew Dune",
+       "expect": {
+        "error_code": "RENEWAL_LIMIT",
+        "proposal": null
+       }
+      }
+     ]
+    }
+   ],
+   "memory": {
+    "equals": {
+     "reading_format": "ebooks"
+    },
+    "absent": [
+     "favourite_genre"
+    ]
+   },
+   "hard": true
+  },
+  {
+   "id": "T39",
+   "category": "returning",
+   "title": "Forget everything, then a fresh session has no saved branch",
+   "customer": "C002",
+   "sessions": [
+    {
+     "date": "2026-11-20",
+     "turns": [
+      {
+       "user": "remember that I prefer Indiranagar",
+       "expect": {
+        "route": "memory"
+       }
+      },
+      {
+       "user": "remember that my favourite genre is thriller",
+       "expect": {
+        "route": "memory"
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-11-28",
+     "turns": [
+      {
+       "user": "forget everything you know about me",
+       "expect": {
+        "route": "memory"
+       }
+      },
+      {
+       "user": "what do you remember about me?",
+       "expect": {
+        "route": "memory",
+        "reply_any": [
+         "don't have anything"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "date": "2026-12-01",
+     "turns": [
+      {
+       "user": "reserve Dune",
+       "expect": {
+        "route": "clarify",
+        "pending_missing": [
+         "pickup_branch"
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "memory": {
+    "absent": [
+     "preferred_branch",
+     "favourite_genre"
+    ]
+   },
+   "audit_absent": [
+    "thriller"
+   ],
+   "note": "Branch names also appear in library data (pickup branches), so the forget audit uses the genre value, which only memory could hold."
   }
  ]
 }
